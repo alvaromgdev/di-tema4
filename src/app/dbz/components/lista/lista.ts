@@ -1,9 +1,5 @@
-import { Component } from '@angular/core';
-
-interface Personaje {
-  nombre: string;
-  fuerza: number;
-}
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Personaje } from '../../interfaces/personaje.interface';
 
 @Component({
   standalone: false,
@@ -13,10 +9,18 @@ interface Personaje {
 })
 export class Lista {
 
-  public personajes: Personaje[] = [
-    { nombre: 'Goku', fuerza: 10000 },
-    { nombre: 'Vegeta', fuerza: 9500 },
-    { nombre: 'Yamsha', fuerza: 500 }
-  ];
+  // Recibe el listado de personajes desde Main Page.
+  @Input() public personajes: Personaje[] = [];
+
+  // Evento que comunica a Main Page qué personaje se quiere eliminar.
+  @Output() public personajeEliminado: EventEmitter<number> =
+    new EventEmitter<number>();
+
+  /**
+   * Emite el índice del personaje que se quiere eliminar.
+   */
+  eliminarPersonaje(indice: number): void {
+    this.personajeEliminado.emit(indice);
+  }
 
 }

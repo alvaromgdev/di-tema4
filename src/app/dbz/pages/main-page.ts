@@ -1,13 +1,35 @@
-import { Component, OnInit } from '@angular/core';
+import { Component } from '@angular/core';
+import { Personaje } from '../interfaces/personaje.interface';
 
 @Component({
   selector: 'app-dbz-main-page',
   standalone: false,
   templateUrl: './main-page.html'
 })
+export class MainPageComponent {
 
-export class MainPageComponent implements OnInit {
-  constructor() { }
+  public personajes: Personaje[] = [
+    { nombre: 'Goku', fuerza: 10000 },
+    { nombre: 'Vegeta', fuerza: 9500 },
+    { nombre: 'Yamsha', fuerza: 500 }
+  ];
 
-  ngOnInit() { }
+  /**
+   * Elimina un personaje del listado.
+   * Recibe el índice del personaje que se quiere eliminar.
+   */
+  eliminarPersonaje(indice: number): void {
+
+    // Guardamos el personaje antes de eliminarlo.
+    const personajeEliminado: Personaje = this.personajes[indice];
+
+    // Eliminamos el personaje del array.
+    this.personajes.splice(indice, 1);
+
+    // Mostramos por consola el personaje eliminado.
+    console.log('Personaje eliminado:', personajeEliminado);
+
+    // Creamos una nueva referencia del array para actualizar la vista.
+    this.personajes = [...this.personajes];
+  }
 }

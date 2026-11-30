@@ -2,18 +2,31 @@
 
 <ul class="list-group">
 
-  @for (personaje of personajes; track personaje.nombre) {
+  @for (personaje of personajes; track personaje.nombre; let i = $index) {
+
     <li class="list-group-item d-flex justify-content-between align-items-center">
 
-      <strong>{{ personaje.nombre }}</strong>
+      <div>
+        <strong>{{ personaje.nombre }}</strong>
+        <div>Fuerza: {{ personaje.fuerza }}</div>
+      </div>
 
-      <span>Fuerza: {{ personaje.fuerza }}</span>
+      <button
+        type="button"
+        class="btn btn-danger btn-sm"
+        (click)="eliminarPersonaje(i)">
+        <i class="bi bi-trash"></i>
+        Eliminar
+      </button>
 
     </li>
+
   } @empty {
+
     <li class="list-group-item text-muted">
-      No hay personajes
+      No hay personajes.
     </li>
+
   }
 
 </ul>
