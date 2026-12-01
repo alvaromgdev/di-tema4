@@ -8,6 +8,4 @@ import { DbzModule } from './dbz/dbz-module';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
-
-}
+export class App {}
