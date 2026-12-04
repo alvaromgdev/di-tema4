@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { Personaje } from '../interfaces/personaje.interface';
 import { DbzService } from '../services/dbz-service';
 
 @Component({

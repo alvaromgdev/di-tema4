@@ -28,18 +28,22 @@ export class DbzService {
       return;
     }
 
-    // Buscamos la posición del personaje en el array para eliminarlo
+    // Buscamos la posición del personaje en el array
     const indice: number =
       this.personajes.findIndex(personaje => personaje.id === id);
 
     // Eliminamos el personaje del listado
     this.personajes.splice(indice, 1);
 
-    // Mostramos por consola el personaje eliminado
-    console.log('Personaje eliminado:', personajeEliminado);
-
     // Creamos una nueva referencia del array para actualizar la vista
     this.personajes = [...this.personajes];
+
+    // Mostramos por consola el ID y el personaje eliminado
+    console.log('ID eliminado:', id);
+    console.log('Personaje eliminado:', personajeEliminado);
+
+    // Mostramos los personajes que permanecen en el listado
+    console.log('Personajes restantes:', this.personajes);
   }
 
   /**
