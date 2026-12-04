@@ -13,13 +13,13 @@ export class Lista {
   @Input() public personajes: Personaje[] = [];
 
   // Evento que comunica a Main Page qué personaje se quiere eliminar
-  @Output() public personajeEliminado: EventEmitter<number> =
-    new EventEmitter<number>();
+  @Output() public personajeEliminado: EventEmitter<string> =
+    new EventEmitter<string>();
 
   /**
-   * Emite el índice del personaje que se quiere eliminar
+   * Emite el ID del personaje que se quiere eliminar
    */
-  eliminarPersonaje(indice: number): void {
-    this.personajeEliminado.emit(indice);
+  eliminarPersonaje(id: string): void {
+    this.personajeEliminado.emit(id);
   }
 }

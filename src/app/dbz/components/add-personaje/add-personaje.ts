@@ -12,10 +12,11 @@ export class AddPersonaje {
   public fuerza: number = 0;
 
   // Evento para enviar el nuevo personaje a Main Page
-  @Output() public personajeAgregado: EventEmitter<Personaje> =
-    new EventEmitter<Personaje>();
+  // <Omit<Personaje, 'id'>> indica que el evento emitirá un objeto Personaje sin la propiedad 'id'
+  @Output() public personajeAgregado: EventEmitter<Omit<Personaje, 'id'>> =
+    new EventEmitter<Omit<Personaje, 'id'>>();
 
-  agregarPersonaje(): void {
+  onNewPersonaje(): void {
 
     // Comprobamos que el nombre no esté vacío
     if (this.nombre.trim().length === 0) {
@@ -23,7 +24,7 @@ export class AddPersonaje {
     }
 
     // Creamos el nuevo personaje
-    const nuevoPersonaje: Personaje = {
+    const nuevoPersonaje: Omit<Personaje, 'id'> = {
       nombre: this.nombre,
       fuerza: this.fuerza
     };

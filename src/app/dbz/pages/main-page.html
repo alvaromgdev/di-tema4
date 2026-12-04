@@ -16,13 +16,13 @@
 
             <div class="col-6">
               <app-lista
-                [personajes]="personajes"
-                (personajeEliminado)="eliminarPersonaje($event)">
+                [personajes]="dbzService.personajes"
+                (personajeEliminado)="dbzService.onDeletePersonaje($event)">
               </app-lista>
             </div>
 
             <div class="col-6">
-              <app-add-personaje (personajeAgregado)="agregarPersonaje($event)"></app-add-personaje>
+              <app-add-personaje (personajeAgregado)="dbzService.onNewPersonaje($event)"></app-add-personaje>
             </div>
 
           </div>
